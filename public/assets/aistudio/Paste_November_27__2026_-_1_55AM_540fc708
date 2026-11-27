@@ -1,0 +1,1021 @@
+# INVESTIGATION X — NEXT-GENERATION IMMERSIVE WEBSITE REDESIGN
+
+## 1. PROJECT OBJECTIVE
+
+Act as an award-winning creative web designer, senior React developer, UI/UX architect, WebGL engineer, and interactive 3D motion designer.
+
+I have an existing website called INVESTIGATION X, developed in Google AI Studio.
+
+Investigation X is a cyber-forensics and digital investigation platform containing multiple functional tools, including Steganography, Email Lookup, and other forensic utilities.
+
+Your task is to redesign the existing website's complete visual identity and create an exceptionally beautiful, futuristic, interactive, cinematic homepage.
+
+Implement the design directly inside my existing application.
+
+The homepage must primarily introduce the platform, explain its purpose, and provide access to its forensic tools.
+
+The experience should feel like entering a living digital universe where light, particles, objects, and interface elements respond naturally to the user's presence.
+
+This is a complete, self-contained design specification. No external reference videos, screenshots, images, or design assets are required.
+
+## 2. CORE DESIGN PHILOSOPHY
+
+Combine the following visual and interaction concepts:
+
+- Cinematic dark environments.
+- Liquid holographic 3D objects.
+- Electric-blue atmospheric illumination.
+- Deep indigo and violet energy waves.
+- Hundreds of tiny mouse-reactive particles.
+- Smooth scroll-controlled 3D transformations.
+- Premium frosted-glass interfaces.
+- Iridescent rainbow neon borders.
+- Minimalist typography.
+- Spacious, elegant layouts.
+- Natural physics-based animations.
+
+The design should resemble a premium, next-generation technology product website rather than a traditional cybersecurity dashboard.
+
+Avoid:
+- Generic SaaS templates.
+- Matrix-style green code rain.
+- Excessive hacker imagery.
+- Large numbers of unnecessary cards.
+- Overcrowded layouts.
+- Excessively bright neon backgrounds.
+- Distracting animations.
+- Static decorative particles pretending to be interactive.
+- Cheap-looking gaming-style interfaces.
+
+The result must feel sophisticated, futuristic, minimal, intelligent, and alive.
+
+## 3. GLOBAL COLOR PALETTE
+
+Use the following color system throughout the website:
+
+- Primary background: #020309
+- Secondary background: #070A15
+- Deep midnight navy: #080F24
+- Electric blue: #1677FF
+- Holographic blue: #426BFF
+- Neon cyan: #00DFFF
+- Deep indigo: #3929A8
+- Electric violet: #683DFF
+- Neon purple: #A855F7
+- Neon magenta: #FF3BC8
+- Neon green: #39FF88
+- Main text: #F5F7FF
+- Secondary text: #9BA6BE
+
+The dominant background must be almost pure black.
+
+Blue and violet illumination should provide atmospheric depth.
+
+The rainbow colors should appear primarily during interaction, including:
+
+- Button hover.
+- Active buttons.
+- Cursor movement.
+- Card hover.
+- Scroll transitions.
+- Small illuminated icons.
+- Input focus.
+- Interactive borders.
+
+Never cover the entire website with a rainbow gradient.
+
+The overall appearance must remain dark, blue, elegant, and professional.
+
+## 4. SIGNATURE ANIMATED BACKGROUND
+
+Create a continuous atmospheric background across the homepage.
+
+The upper portion of the screen should be nearly black, with subtle midnight-blue and violet gradients.
+
+The lower portion should feature large, soft, flowing blue and purple waves resembling a luminous digital ocean or an atmospheric aurora.
+
+These waves should:
+
+- Stretch horizontally across the screen.
+- Have smooth organic curves.
+- Move slowly and continuously.
+- Blend naturally into the black background.
+- Have soft blurred edges.
+- Create a sense of three-dimensional depth.
+- Change subtly when the user scrolls.
+- React gently to mouse movement.
+
+Use multiple overlapping gradient layers, procedural shaders, or optimized Canvas rendering.
+
+The waves must not look like ordinary flat vector waves.
+
+They should resemble soft, fluid, glowing energy moving through a dark environment.
+
+Avoid obvious repeating patterns.
+
+## 5. PREMIUM FLOATING NAVIGATION BAR
+
+Create a minimal floating navigation bar near the top of the page.
+
+Use a translucent black frosted-glass surface with subtle backdrop blur.
+
+Left side:
+- A modern X-shaped Investigation X logo.
+- INVESTIGATION X brand name.
+
+Navigation:
+- Home
+- Tools
+- About
+- Features
+
+Right side:
+- A small interactive button labeled "Launch Toolbox".
+
+The logo should have a subtle electric-blue illumination.
+
+The navigation bar should:
+
+- Remain visible while scrolling.
+- Become slightly more opaque after scrolling.
+- Feature smooth hover transitions.
+- Have a thin transparent border.
+- Use subtle rainbow lighting on active navigation elements.
+- Adapt perfectly to mobile screens.
+- Have a responsive collapsible mobile menu.
+
+Connect navigation items to real sections or existing routes.
+
+Do not create nonfunctional links.
+
+## 6. HERO SECTION — FIRST IMPRESSION
+
+Create a full-viewport cinematic hero section.
+
+The first screen should contain only the platform introduction, the central holographic object, and essential navigation buttons.
+
+Do not display forensic tool cards in the first viewport.
+
+Use a centered, spacious composition.
+
+### Central visual object
+
+Place a large, floating, animated holographic sphere in the upper-middle area of the hero section.
+
+The sphere should be approximately 240–340 pixels in diameter on desktop, adapting to the screen size.
+
+The sphere must resemble a transparent, living energy orb.
+
+Visual characteristics:
+
+- A nearly transparent spherical body.
+- Dark blue interior.
+- Bright electric-blue outer edges.
+- Thin luminous curved ribbons moving inside the sphere.
+- Overlapping translucent membrane-like surfaces.
+- Soft blue and violet reflections.
+- Bright white-blue highlights along selected edges.
+- Subtle volumetric lighting.
+- Smooth organic deformation.
+
+The sphere must not look like a solid metallic ball, a globe, a simple circle, or a wireframe planet.
+
+It should resemble a living sphere made from liquid light and translucent energy.
+
+The internal ribbons should continually change shape, bend, overlap, and rotate.
+
+Use Three.js, WebGL shaders, or React Three Fiber if compatible with the existing project.
+
+Use Fresnel-style edge illumination and controlled bloom to achieve realistic luminous edges.
+
+### Sphere animation
+
+The sphere should:
+
+- Slowly rotate in three-dimensional space.
+- Gently float up and down.
+- Smoothly morph over time.
+- Change the direction of its internal energy ribbons.
+- React subtly to cursor movement.
+- Become slightly brighter when the mouse approaches.
+- Shift perspective according to the mouse position.
+- Transform gradually during scrolling.
+
+Do not use a prerecorded video, animated GIF, or static image for this object.
+
+Create an actual interactive procedural animation.
+
+## 7. HERO TYPOGRAPHY AND ANIMATED INTRODUCTION
+
+Below the holographic sphere, display:
+
+Small introductory text:
+
+WELCOME TO INVESTIGATION X
+
+Main heading:
+
+Uncover the Digital Truth.
+
+Secondary heading:
+
+Every digital trace tells a story.
+
+Use a modern sans-serif font such as Inter, Manrope, or Space Grotesk.
+
+Typography should be elegant, clean, spacious, and highly readable.
+
+Use large responsive typography with subtle white-to-blue gradient accents on selected words.
+
+### Animated typing dialogue
+
+Below the main heading, display a short animated dialogue using a smooth typewriter effect.
+
+Use the following sequence:
+
+"Every image holds information."
+
+"Every file leaves a trace."
+
+"Every detail tells a story."
+
+"Look beyond the surface."
+
+"Your investigation begins here."
+
+Display each sentence one character at a time.
+
+Typing speed: approximately 35–55 milliseconds per character.
+
+Pause briefly after each completed sentence.
+
+Smoothly transition to the next sentence.
+
+Include a small blinking cursor while typing.
+
+Reserve enough space so that the layout does not jump when the text changes.
+
+After the first complete sequence, display the final sentence or repeat slowly without distracting the visitor.
+
+### Static introduction
+
+Display this short description below the animated dialogue:
+
+"Investigation X brings digital forensics, cybersecurity research, and investigative utilities together in one unified environment. Explore digital evidence, uncover hidden information, and discover what lies beyond the surface."
+
+### Hero buttons
+
+Primary button:
+"Start Investigating"
+
+Secondary button:
+"Discover Investigation X"
+
+The primary button should smoothly navigate to the featured tools section.
+
+The secondary button should navigate to the platform introduction or About section.
+
+At the bottom, add a subtle animated scroll indicator with the text:
+
+"Scroll to discover"
+
+## 8. MOUSE-REACTIVE MICRO-PARTICLE SYSTEM
+
+This is one of the most important requirements.
+
+Create a full-screen interactive field of hundreds of tiny particles.
+
+The particles should resemble tiny floating pixels, points of light, and extremely small illuminated dashes.
+
+Do not create large stars, circles, bubbles, or snowflakes.
+
+### Particle appearance
+
+- Particle size: approximately 0.7–2.2 pixels.
+- Mostly electric blue, cyan, white-blue, and violet.
+- Occasional pink, green, orange, and rainbow-colored particles.
+- Vary opacity, brightness, and depth.
+- Some particles should appear closer to the viewer.
+- Others should appear farther away.
+- Keep the central text area relatively clear.
+- Use mostly subtle particles rather than extremely bright lights.
+
+The particle field should feel like a living digital atmosphere.
+
+### Particle movement
+
+Particles should naturally drift in different directions with smooth organic movement.
+
+Use procedural noise, velocity, friction, and spring-based motion.
+
+They should periodically form:
+
+- Curved streams.
+- Flowing waves.
+- Loose circular formations.
+- Expanding clusters.
+- Subtle three-dimensional tunnels.
+
+Do not connect every particle with lines.
+
+Keep the appearance minimal, like a living field of independent dots.
+
+### Actual mouse interaction
+
+Track the user's real pointer coordinates.
+
+When the mouse moves across the screen:
+
+- Nearby particles must react immediately.
+- Particles close to the pointer should gently move away.
+- Surrounding particles should curve around the pointer.
+- Some particles may be softly attracted toward its movement.
+- Faster pointer movement should create a stronger but controlled disturbance.
+- A subtle ripple should spread through nearby particles.
+- Nearby particles should temporarily become brighter.
+- Selected particles should briefly change into rainbow colors.
+- After the mouse moves away, particles should gradually return to their natural positions.
+
+Use a smooth influence radius of approximately 100–180 pixels on desktop.
+
+Apply distance-based forces so that particles closest to the cursor react more strongly.
+
+Use damping and interpolation to prevent sudden jumps.
+
+The interaction should resemble moving a finger through a field of floating digital particles.
+
+The particle movement must genuinely depend on pointer position and velocity.
+
+Do not substitute this behavior with a simple looping animation.
+
+### Technical implementation
+
+Use a shared Canvas or WebGL particle system rather than creating hundreds of individual HTML elements.
+
+Maintain particle positions, velocity, depth, color, and original coordinates.
+
+Use requestAnimationFrame for updates.
+
+Use one optimized animation loop where practical.
+
+Ensure the particle layer does not block clicks, text selection, scrolling, or button interactions.
+
+## 9. GLOBAL CURSOR-RESPONSIVE LIGHTING
+
+Create a soft electric-blue radial glow that follows the mouse pointer throughout the homepage.
+
+The glow should:
+
+- Follow the pointer with slight natural delay.
+- Have a soft transparent edge.
+- Create a subtle atmospheric highlight.
+- Illuminate nearby glass surfaces.
+- Influence local background lighting.
+- Never obstruct text or controls.
+
+When the pointer enters an interactive card or button:
+
+- The local surface should brighten.
+- A small rainbow light reflection should follow the pointer.
+- The element should react naturally to cursor position.
+
+Keep the normal system cursor visible.
+
+Avoid replacing it with an oversized glowing cursor.
+
+Disable desktop-specific cursor effects on touch devices.
+
+## 10. CINEMATIC SCROLL-DRIVEN 3D EXPERIENCE
+
+The page must not feel like a collection of ordinary stacked sections.
+
+Create a continuous visual journey in which scrolling controls the progression of the animated environment.
+
+Use actual normalized scroll progress to control:
+
+- Camera position.
+- Object rotation.
+- Object scale.
+- Particle distribution.
+- Particle depth.
+- Background waves.
+- Light intensity.
+- Section transitions.
+
+### Scroll sequence 1 — entering the digital universe
+
+At the top of the homepage, show the floating holographic sphere and introductory dialogue.
+
+As the user begins scrolling:
+
+- The sphere gradually moves upward.
+- Its internal ribbons expand.
+- Particles begin flowing around the sphere.
+- Hero text gently fades.
+- Background lighting becomes slightly deeper.
+
+### Scroll sequence 2 — moving through digital energy
+
+During the transition from the hero to the tools section:
+
+- The sphere gradually transforms into flowing light ribbons or a particle formation.
+- Small dots form a curved three-dimensional wave.
+- Blue, purple, and cyan particles move across different depth layers.
+- A subtle rainbow spectrum travels through the formation.
+- The perspective changes as if the visitor is moving forward through a digital environment.
+
+The transition must feel continuous and cinematic.
+
+### Scroll sequence 3 — revealing forensic tools
+
+As the featured tools section enters the viewport:
+
+- Particles gradually separate.
+- The section heading appears smoothly.
+- Four frosted-glass tool cards emerge.
+- Cards transition from slightly distant 3D positions into their final layout.
+- Each card receives a soft neon illumination.
+
+Use a staggered animation of approximately 80–120 milliseconds between cards.
+
+### Scroll sequence 4 — revealing the platform story
+
+As the visitor scrolls beyond the tools:
+
+- The background waves become more visible.
+- Particles form flowing horizontal streams.
+- Large typography appears progressively.
+- Platform information emerges with subtle depth and opacity transitions.
+
+### Scrolling requirements
+
+Use native browser scrolling with scroll-linked animations.
+
+Do not hijack scrolling.
+
+Do not force the user to wait for animations before accessing content.
+
+Scrolling backward should smoothly reverse appropriate visual transformations.
+
+Use GSAP ScrollTrigger, Motion scroll hooks, or an optimized custom React implementation according to the existing dependencies.
+
+## 11. FEATURED FORENSIC TOOLS
+
+After the introductory hero, display exactly four important tools.
+
+Heading:
+
+"Your Investigation Starts Here."
+
+Subtitle:
+
+"Powerful tools for uncovering meaningful digital traces."
+
+Inspect the existing project and select four useful, fully functional forensic tools.
+
+Prefer Steganography, Email Lookup, File Metadata Analysis, and another important existing forensic utility.
+
+If those specific tools do not exist, select actual implemented tools instead.
+
+Do not invent new tools.
+
+Keep the four selected tools consistent rather than randomly changing them on every page render.
+
+### Card layout
+
+Desktop: four cards in one responsive row when space allows.
+
+Tablet: two cards per row.
+
+Mobile: one card per row.
+
+Each card should feature:
+
+- A minimal animated icon.
+- Actual tool name.
+- One or two lines of description.
+- Dark translucent glass surface.
+- Thin luminous border.
+- Subtle electric-blue ambient lighting.
+- Explore arrow.
+- Three-dimensional perspective.
+
+### Interactive card behavior
+
+When the mouse enters a card:
+
+- The card gently lifts.
+- The surface tilts according to the pointer position.
+- The nearest edge becomes illuminated.
+- A radial highlight follows the mouse inside the card.
+- A thin rainbow neon border appears.
+- The icon receives a subtle glowing animation.
+
+Use CSS perspective and transforms.
+
+Limit rotation to approximately 4–8 degrees.
+
+When the cursor leaves, smoothly return the card to its original position.
+
+The card must remain readable and clickable throughout the animation.
+
+Every tool card must open its actual existing functional tool.
+
+## 12. EXPANDABLE COMPLETE TOOLBOX
+
+Below the four featured cards, add one small centered button.
+
+Button text:
+
+"Explore All Tools"
+
+Include a small animated arrow.
+
+Use a dark frosted-glass button with a thin rainbow neon border.
+
+When clicked:
+
+- Open the existing complete toolbox or tools navigation panel.
+- Display every available forensic tool.
+- Preserve all existing tool categories.
+- Preserve existing navigation routes.
+- Add smooth open and close animations.
+- Include an accessible close or collapse control.
+- Support keyboard navigation.
+- Prevent duplicate entries.
+
+If the current application already has a sidebar or tool drawer, reuse it instead of creating an unnecessary second toolbox.
+
+The toolbox must remain closed by default.
+
+The homepage should never become an overcrowded tool dashboard.
+
+## 13. PLATFORM STORY — SCROLL-BASED DIALOGUE
+
+Below the featured tools, create an immersive editorial storytelling section.
+
+Use large typography, atmospheric lighting, generous spacing, and progressive text reveals.
+
+First heading:
+
+"Not everything is visible at first glance."
+
+As the user scrolls, reveal:
+
+"An image can contain more than pixels."
+
+"A file can reveal more than its contents."
+
+"An email can carry valuable digital clues."
+
+"Even the smallest detail can lead to a meaningful discovery."
+
+Then reveal the main statement:
+
+"Investigation X helps you look beyond the surface."
+
+Supporting description:
+
+"Built for digital exploration and cybersecurity research, Investigation X brings essential forensic utilities together in one accessible environment."
+
+Use three sequential visual chapters.
+
+### Chapter 01 — Investigate
+
+"Every investigation begins with curiosity."
+
+Explore digital information and identify available traces using investigative utilities.
+
+Visual:
+A small particle formation resembling a scanning lens.
+
+### Chapter 02 — Analyze
+
+"Information becomes meaningful through analysis."
+
+Examine digital files, hidden information, and available evidence using the platform's existing capabilities.
+
+Visual:
+Multiple translucent blue rings rotating around a central light.
+
+### Chapter 03 — Discover
+
+"The smallest detail can change the bigger picture."
+
+Explore findings and uncover meaningful connections within available digital information.
+
+Visual:
+Tiny scattered particles gradually coming together into an illuminated X-shaped formation.
+
+Each chapter should have a unique procedural animation.
+
+Do not use stock photos.
+
+## 14. ABOUT INVESTIGATION X
+
+Create a minimal About section.
+
+Heading:
+
+"Built for the Curious. Designed for Discovery."
+
+Description:
+
+"Investigation X is a unified digital forensics platform created to make investigative utilities easier to explore and access. It brings together tools for examining digital information, exploring hidden details, and supporting responsible cybersecurity research."
+
+Display four compact capabilities:
+
+- Unified forensic toolbox.
+- Digital evidence exploration.
+- Accessible investigative workflows.
+- Modern interactive experience.
+
+Do not make unsupported claims about investigation accuracy, security, privacy, or forensic capabilities.
+
+Only describe functionality that exists in the current application.
+
+Include a brief responsible-use statement:
+
+"Designed for authorized investigation, education, and responsible cybersecurity research."
+
+## 15. FROSTED-GLASS DESIGN SYSTEM
+
+Apply premium dark glassmorphism throughout the website.
+
+Use:
+
+- Semi-transparent dark backgrounds.
+- Backdrop blur between approximately 12–24 pixels.
+- Soft inner highlights.
+- Subtle translucent borders.
+- Layered glass surfaces.
+- Controlled reflections.
+- Realistic visual depth.
+- Soft blue ambient shadows.
+
+The glass surfaces should allow subtle background lighting to remain visible.
+
+Avoid making every section a glass card.
+
+Use glass primarily for navigation, buttons, forensic tool cards, forms, tool panels, and dialogs.
+
+Provide an opaque fallback for browsers that do not support backdrop-filter.
+
+## 16. ANIMATED NEON RAINBOW BORDERS
+
+Create a reusable animated iridescent border system.
+
+The color spectrum should smoothly transition through:
+
+Cyan → Electric Blue → Violet → Magenta → Orange → Green → Cyan.
+
+Use CSS conic gradients, masked pseudo-elements, or an equivalent lightweight implementation.
+
+### Normal state
+
+- Thin subtle border.
+- Mostly dark blue illumination.
+- Minimal glow.
+
+### Hover state
+
+- Rainbow light gradually moves around the border.
+- Nearby surface receives a soft colored reflection.
+- Border brightness increases slightly.
+- The element lifts or scales subtly.
+
+### Active state
+
+- Short pulse of neon light.
+- Gentle press animation.
+- Smooth return to the normal state.
+
+Use this effect on:
+
+- Primary buttons.
+- Tool cards.
+- Active navigation indicators.
+- Selected toolbox items.
+- Focused input fields.
+- Important interactive controls.
+
+The rainbow effect should look like light traveling around the edge of transparent glass.
+
+It should not look like a thick multicolored outline.
+
+## 17. BUTTON DESIGN
+
+Create modern rounded or pill-shaped buttons.
+
+Use:
+
+- Dark transparent glass.
+- Thin luminous edges.
+- Clear readable white text.
+- Minimal icons.
+- Smooth spring-based transitions.
+
+When hovering:
+
+- Add subtle magnetic movement.
+- Animate the rainbow border.
+- Illuminate the nearest edge.
+- Create a soft cursor-following highlight.
+- Slightly increase scale.
+
+Limit magnetic movement to a few pixels.
+
+Buttons must always remain easy to click.
+
+Provide visible keyboard focus states.
+
+## 18. EXISTING FORENSIC TOOL UI REDESIGN
+
+Extend the same visual identity to all existing forensic tool pages.
+
+Update their presentation using:
+
+- Dark navy backgrounds.
+- Modern glass panels.
+- Electric-blue interactive controls.
+- Thin neon borders.
+- Responsive input fields.
+- Elegant upload areas.
+- Animated loading indicators.
+- Clean analysis result layouts.
+- Consistent typography.
+- Accessible error and success messages.
+
+Tool pages should prioritize clarity and usability.
+
+Use fewer background animations on pages where users need to read detailed forensic results.
+
+Preserve every existing:
+
+- API endpoint.
+- Backend service.
+- Forensic processing function.
+- Tool workflow.
+- File upload mechanism.
+- Input validation.
+- Result data.
+- Authentication mechanism, if present.
+- Route and navigation behavior.
+
+Do not change the actual forensic capabilities.
+
+Do not generate fictional results or simulated successful analysis.
+
+## 19. FINAL CALL TO ACTION
+
+Near the bottom of the homepage, create a cinematic closing section.
+
+Display a large illuminated X-shaped particle formation.
+
+Heading:
+
+"The Truth Is in the Details."
+
+Supporting text:
+
+"Every investigation begins with a question. What will you discover?"
+
+Primary button:
+
+"Launch Investigation X"
+
+Connect the button to the existing toolbox.
+
+Use slowly moving blue and violet energy waves behind this section.
+
+Add a subtle rainbow reflection around the button.
+
+## 20. FOOTER
+
+Create a clean minimal footer.
+
+Brand:
+
+INVESTIGATION X
+
+Tagline:
+
+"Explore. Analyze. Uncover."
+
+Navigation:
+
+Home | Tools | About
+
+Supporting text:
+
+"Digital Forensics & Cybersecurity Research."
+
+Use subtle glass surfaces and low-intensity blue lighting.
+
+Include a dynamic copyright year.
+
+Do not create links to pages that do not exist.
+
+## 21. RESPONSIVE DESIGN
+
+Make the entire application responsive.
+
+Desktop:
+- Full interactive 3D hero.
+- Mouse-reactive particles.
+- Cursor-responsive lighting.
+- Cinematic scroll animations.
+- Responsive four-card tool layout.
+
+Tablet:
+- Adjust typography.
+- Reduce particle density.
+- Reduce 3D rendering complexity.
+- Use two-column tool cards.
+
+Mobile:
+- Preserve the dark cinematic aesthetic.
+- Scale down the holographic sphere.
+- Use touch-friendly interactions.
+- Disable magnetic cursor effects.
+- Reduce particle count.
+- Simplify background shaders.
+- Use responsive navigation.
+- Display tool cards in one column.
+- Avoid horizontal overflow.
+- Ensure comfortable reading and button sizes.
+
+Use responsive typography with CSS clamp.
+
+Ensure that all functionality works independently of the animation system.
+
+## 22. PERFORMANCE AND OPTIMIZATION
+
+The website must feel fast and responsive.
+
+Target smooth 60 FPS animation on capable desktop devices.
+
+Use adaptive quality based on device performance.
+
+Technical requirements:
+
+- Prefer GPU-accelerated transforms and opacity.
+- Avoid animating expensive layout properties.
+- Use Canvas or WebGL for large particle systems.
+- Limit device pixel ratio for expensive rendering.
+- Reduce bloom and particle effects on weaker devices.
+- Lazy-load heavy 3D components.
+- Pause unnecessary animations when offscreen.
+- Pause rendering when the browser tab is hidden.
+- Avoid excessive React state updates during animation.
+- Use refs for real-time pointer and animation values.
+- Clean up all event listeners and animation loops.
+- Respect prefers-reduced-motion.
+- Provide a lightweight fallback when WebGL is unavailable.
+
+Suggested starting particle counts:
+
+Desktop: 500–1200 particles.
+
+Tablet: 250–500 particles.
+
+Mobile: 100–250 particles.
+
+Automatically reduce density if performance becomes unstable.
+
+All text, buttons, tools, and navigation must remain functional even if 3D effects fail.
+
+## 23. TECHNICAL ARCHITECTURE
+
+Use the existing React application and its current project structure.
+
+Inspect existing dependencies before installing anything.
+
+Preferred technologies where compatible:
+
+- React.
+- TypeScript if already configured.
+- Three.js or React Three Fiber.
+- WebGL or Canvas.
+- GSAP ScrollTrigger or Motion.
+- CSS variables.
+- CSS transforms and procedural gradients.
+
+Do not install multiple libraries that perform the same task.
+
+Create modular reusable components where appropriate:
+
+- AppNavigation
+- InteractiveHomepage
+- HolographicOrb
+- AtmosphericWaves
+- ReactiveParticleField
+- CursorLighting
+- ScrollAnimationController
+- TypewriterIntroduction
+- FeaturedTools
+- ExpandableToolbox
+- GlassCard
+- IridescentButton
+- PlatformStory
+- AboutSection
+- FinalCallToAction
+- Footer
+
+Adapt these component names to the actual project architecture.
+
+Keep the animation layer separate from forensic processing logic.
+
+## 24. STRICT PROJECT PROTECTION
+
+Before editing, inspect the existing application.
+
+Identify all existing tools, APIs, components, routes, and dependencies.
+
+This is a redesign of an existing application, not a new application.
+
+Do not:
+
+- Delete existing tools.
+- Rebuild the backend.
+- Change existing APIs.
+- Remove features.
+- Break existing navigation.
+- Modify forensic processing logic.
+- Introduce fake tools.
+- Generate fake investigation results.
+- Overwrite unrelated project files.
+- Replace working code unnecessarily.
+- Add incompatible dependencies.
+
+Preserve all existing application functionality.
+
+## 25. IMPLEMENTATION WORKFLOW
+
+Implement the project incrementally.
+
+Phase 1:
+Inspect the existing application and establish the global design system.
+
+Phase 2:
+Create the responsive navigation, introductory homepage, and hero content.
+
+Phase 3:
+Implement the holographic sphere, atmospheric energy waves, and typing animation.
+
+Phase 4:
+Implement the interactive particle system and mouse-responsive lighting.
+
+Phase 5:
+Implement scroll-controlled 3D transformations and section reveals.
+
+Phase 6:
+Connect the four featured tools and expandable existing toolbox.
+
+Phase 7:
+Implement the storytelling sections, About section, closing call to action, and footer.
+
+Phase 8:
+Apply the design system to existing forensic tool interfaces.
+
+Phase 9:
+Test the application, verify all existing functionality, and fix any build or runtime errors.
+
+After each phase, check for errors before proceeding.
+
+If a complex animation library is incompatible with the current project, use a lightweight compatible implementation instead of breaking the build.
+
+## 26. FINAL ACCEPTANCE REQUIREMENTS
+
+The completed website must have:
+
+- A beautiful, cinematic, dark introductory homepage.
+- A real animated holographic energy sphere.
+- Fluid blue and violet atmospheric waves.
+- Tiny particles that genuinely react to mouse movement.
+- Scroll-linked three-dimensional visual transitions.
+- Animated typing introductions.
+- Responsive frosted-glass navigation.
+- Elegant rainbow neon borders.
+- Exactly four initially visible existing forensic tools.
+- A functional expandable complete toolbox.
+- Beautiful platform storytelling sections.
+- Responsive desktop, tablet, and mobile layouts.
+- Consistent visual styling across all existing tool pages.
+- Preserved forensic functionality and backend integrations.
+
+Do not merely explain how to implement this design.
+
+Do not produce only a static mockup.
+
+Actually implement the working React interface in my existing application.
+
+The final result should feel like a living digital intelligence environment, combining liquid holographic lighting, reactive micro-particles, cinematic 3D motion, frosted glass, and controlled rainbow neon illumination.
+
+FINAL BRAND IDENTITY:
+
+INVESTIGATION X
+
+Uncover the Digital Truth.
+
+Every Trace. Every Detail. Every Discovery.

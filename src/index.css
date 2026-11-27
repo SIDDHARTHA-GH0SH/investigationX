@@ -1,0 +1,523 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Manrope", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --ix-bg-primary: #020205;
+  --ix-bg-secondary: #050710;
+  --ix-navy: #080b18;
+  --ix-electric-blue: #0066ff;
+  --ix-holo-blue: #4388ff;
+  --ix-neon-cyan: #00e5ff;
+  --ix-electric-violet: #783aff;
+  --ix-neon-purple: #a855f7;
+  --ix-neon-magenta: #ff36bc;
+  --ix-neon-orange: #ffad36;
+  --ix-neon-green: #39ff88;
+  --ix-text-main: #f5f7ff;
+  --ix-text-secondary: #9ba5bc;
+}
+
+@layer base {
+  html {
+    background-color: #020205;
+    color: #f5f7ff;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #020205;
+    color: #f5f7ff;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Primary Deep Space Obsidian Atmospheric Base (#020205 -> #050710 -> #080B18) */
+.sentinel-backdrop {
+  position: relative;
+  background-color: #020205;
+  background-image:
+    radial-gradient(ellipse 64% 48% at 78% 14%, rgba(0, 102, 255, 0.14), transparent 64%),
+    radial-gradient(ellipse 50% 42% at 24% 82%, rgba(120, 58, 255, 0.11), transparent 66%),
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(8, 11, 24, 0.85), transparent 72%),
+    linear-gradient(180deg, #020205 0%, #050710 52%, #080b18 100%);
+  background-attachment: fixed;
+}
+
+/* Localized subtle dark reading veil behind left-center hero typography (true zero-edge feather) */
+.hero-reading-scrim {
+  background: radial-gradient(
+    ellipse 60% 56% at 38% 48%,
+    rgba(2, 2, 5, 0.72) 0%,
+    rgba(5, 7, 16, 0.36) 42%,
+    rgba(2, 2, 5, 0) 68%
+  );
+}
+
+/* Premium Frosted-Glass System (with opaque fallback for unsupported browsers) */
+.glass-panel {
+  background: rgba(5, 7, 16, 0.92);
+  border: 1px solid rgba(67, 136, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 247, 255, 0.08),
+    0 20px 50px -24px rgba(0, 0, 0, 0.88),
+    0 0 28px -12px rgba(0, 102, 255, 0.14);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .glass-panel {
+    background: rgba(7, 11, 24, 0.58);
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+  }
+}
+
+.glass-panel-dense {
+  background: rgba(6, 9, 20, 0.96);
+  border: 1px solid rgba(66, 107, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 247, 255, 0.12),
+    0 32px 90px -20px rgba(0, 0, 0, 0.92),
+    0 0 40px -12px rgba(22, 119, 255, 0.2);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .glass-panel-dense {
+    background: rgba(6, 10, 22, 0.8);
+    backdrop-filter: blur(26px) saturate(175%);
+    -webkit-backdrop-filter: blur(26px) saturate(175%);
+  }
+}
+
+.glass-panel-violet {
+  background: rgba(8, 12, 26, 0.68);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(104, 61, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(245, 247, 255, 0.1);
+}
+
+.glass-panel-hover {
+  transition:
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(0, 223, 255, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 247, 255, 0.14),
+    0 18px 44px -18px rgba(22, 119, 255, 0.28);
+}
+
+/* ============================================================================
+   INTERACTIVE IRIDESCENT RAINBOW NEON BORDER SYSTEM
+   Normal state: thin subtle dark-blue glass edge.
+   Hover/Active/Focus: flowing cyan -> electric blue -> violet -> magenta -> orange -> green -> cyan
+   ============================================================================ */
+@keyframes ix-rainbow-travel {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.ix-iridescent {
+  position: relative;
+  isolation: isolate;
+  background: rgba(7, 11, 24, 0.62);
+  border: 1px solid rgba(66, 107, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 247, 255, 0.11),
+    0 14px 36px -18px rgba(0, 0, 0, 0.8),
+    0 0 16px -6px rgba(22, 119, 255, 0.18);
+  transition:
+    border-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .ix-iridescent {
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+  }
+}
+
+.ix-iridescent::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: linear-gradient(
+    125deg,
+    #00e5ff 0%,
+    #0066ff 16%,
+    #783aff 32%,
+    #a855f7 46%,
+    #ff36bc 60%,
+    #ffad36 74%,
+    #39ff88 88%,
+    #00e5ff 100%
+  );
+  background-size: 280% 280%;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.14;
+  transition: opacity 260ms ease;
+}
+
+.ix-iridescent:hover,
+.ix-iridescent:focus-visible,
+.ix-iridescent[data-active="true"] {
+  border-color: transparent;
+  background: rgba(8, 11, 24, 0.76);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 247, 255, 0.18),
+    0 0 22px -2px rgba(0, 229, 255, 0.28),
+    0 0 38px -6px rgba(120, 58, 255, 0.28);
+}
+
+.ix-iridescent:hover::before,
+.ix-iridescent:focus-visible::before,
+.ix-iridescent[data-active="true"]::before {
+  opacity: 0.96;
+  animation: ix-rainbow-travel 3.8s ease infinite;
+}
+
+.ix-iridescent:active {
+  transform: scale(0.985);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 247, 255, 0.24),
+    0 0 28px rgba(0, 229, 255, 0.48),
+    0 0 46px rgba(255, 54, 188, 0.26);
+}
+
+/* Primary CTA subtle ambient rim even at rest, intensifies vividly on hover */
+.ix-iridescent-primary::before {
+  opacity: 0.56;
+  animation: ix-rainbow-travel 7.2s ease infinite;
+}
+
+.ix-iridescent-primary:hover::before {
+  opacity: 1;
+  animation-duration: 3.1s;
+}
+
+/* Single-pass entrance rainbow neon border pulse during bottom-to-top reveal */
+@keyframes ix-entrance-rainbow-pulse {
+  0% {
+    opacity: 0.15;
+    background-position: 0% 50%;
+  }
+  32% {
+    opacity: 0.98;
+    background-position: 62% 50%;
+  }
+  70% {
+    opacity: 0.72;
+    background-position: 100% 50%;
+  }
+  100% {
+    opacity: 0.16;
+    background-position: 0% 50%;
+  }
+}
+
+[data-reveal-pulse="true"] .ix-iridescent::before,
+.ix-iridescent[data-reveal-pulse="true"]::before {
+  animation: ix-entrance-rainbow-pulse 1.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+[data-reveal-pulse="true"] .ix-iridescent {
+  box-shadow:
+    inset 0 1px 0 rgba(245, 247, 255, 0.18),
+    0 0 24px -4px rgba(0, 229, 255, 0.28),
+    0 0 38px -10px rgba(120, 58, 255, 0.26);
+}
+
+/* Subtle icon scale/rotation emergence inside revealed cards */
+[data-revealed="false"] .ix-icon-reveal {
+  transform: scale(0.76) rotate(-14deg);
+  opacity: 0.2;
+}
+
+[data-revealed="true"] .ix-icon-reveal {
+  transform: scale(1) rotate(0deg);
+  opacity: 1;
+  transition: transform 760ms cubic-bezier(0.16, 1, 0.3, 1) 180ms, opacity 540ms ease 140ms;
+}
+
+/* Legacy utility bridge so existing tool components inherit the upgraded aesthetic */
+.rainbow-neon-border {
+  position: relative;
+  isolation: isolate;
+  background: rgba(5, 7, 16, 0.68);
+  border: 1px solid rgba(67, 136, 255, 0.24);
+  backdrop-filter: blur(18px) saturate(155%);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 247, 255, 0.12),
+    0 16px 38px -18px rgba(0, 0, 0, 0.8);
+  transition: box-shadow 240ms ease, border-color 240ms ease;
+}
+
+.rainbow-neon-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: linear-gradient(
+    125deg,
+    #00e5ff 0%,
+    #0066ff 18%,
+    #783aff 36%,
+    #ff36bc 54%,
+    #ffad36 72%,
+    #39ff88 86%,
+    #00e5ff 100%
+  );
+  background-size: 260% 260%;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.45;
+  animation: ix-rainbow-travel 6.5s ease infinite;
+  transition: opacity 220ms ease;
+}
+
+.rainbow-neon-border:hover::before {
+  opacity: 0.95;
+  animation-duration: 3.2s;
+}
+
+/* Hero Headline Gradient Accents */
+.ix-heading-gradient {
+  background: linear-gradient(
+    112deg,
+    #f5f7ff 0%,
+    #dbeafe 38%,
+    #4388ff 72%,
+    #00e5ff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Distinctive Brand Wordmark 'X' Luminous Gradient */
+.ix-logo-x-gradient {
+  background: linear-gradient(
+    135deg,
+    #f5f7ff 0%,
+    #00e5ff 42%,
+    #4388ff 78%,
+    #a855f7 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 9px rgba(0, 229, 255, 0.45));
+}
+
+/* Subtle, lightweight periodic optical scan-glint pass across the navbar lens */
+@keyframes ix-logo-scan-sweep {
+  0%,
+  72% {
+    transform: translateX(-28px);
+    opacity: 0;
+  }
+  80% {
+    opacity: 1;
+  }
+  94% {
+    transform: translateX(28px);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(30px);
+    opacity: 0;
+  }
+}
+
+.ix-logo-scan-sweep {
+  animation: ix-logo-scan-sweep 6.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.scene-3d {
+  perspective: 1200px;
+  perspective-origin: 50% 42%;
+}
+
+/* Focused input/search ring across existing forensic tool pages */
+@keyframes sentinel-border-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.focus-glow-ring {
+  background: linear-gradient(
+    120deg,
+    rgba(0, 223, 255, 0.72),
+    rgba(22, 119, 255, 0.78),
+    rgba(104, 61, 255, 0.75),
+    rgba(255, 59, 200, 0.58),
+    rgba(0, 223, 255, 0.72)
+  );
+  background-size: 260% 260%;
+  animation: sentinel-border-shift 4s ease infinite;
+}
+
+/* Active Navigation Indicator Rainbow Hairline */
+.ix-nav-active-bar {
+  background: linear-gradient(90deg, #00dfff, #1677ff, #683dff, #ff3bc8, #39ff88, #00dfff);
+  background-size: 240% 100%;
+  animation: ix-rainbow-travel 4.5s linear infinite;
+}
+
+/* Keyframes preserved for existing tools & hero polish */
+@keyframes radar-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes laser-scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(320%);
+    opacity: 0;
+  }
+}
+
+@keyframes cursor-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes scroll-bob {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+}
+
+@keyframes sentinel-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sentinel-bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-radar-spin {
+  animation: radar-spin 2.4s linear infinite;
+}
+
+.animate-laser-scan {
+  animation: laser-scan 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-cursor-blink {
+  animation: cursor-blink 0.9s steps(1) infinite;
+}
+
+.animate-scroll-bob {
+  animation: scroll-bob 2.2s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: sentinel-fade-up 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-bar-grow {
+  transform-origin: left center;
+  animation: sentinel-bar-grow 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal-pulse="true"] .ix-iridescent::before,
+  .ix-logo-scan-sweep,
+  .ix-iridescent::before,
+  .rainbow-neon-border::before,
+  .ix-nav-active-bar,
+  .focus-glow-ring,
+  .animate-radar-spin,
+  .animate-laser-scan,
+  .animate-cursor-blink,
+  .animate-scroll-bob,
+  .animate-fade-up,
+  .animate-bar-grow {
+    animation: none !important;
+  }
+}

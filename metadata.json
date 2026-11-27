@@ -1,0 +1,6 @@
+{
+  "name": "SentinelScan",
+  "description": "Real-time Data Breach & Identity Exposure Scanner powered by the live XposedOrNot public API.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
