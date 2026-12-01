@@ -46,10 +46,10 @@ const SIZE_MAP = {
     xText: 'text-[14px]',
   },
   md: {
-    mark: 'h-9 w-9 sm:h-10 sm:w-10 lg:h-11 lg:w-11',
-    gap: 'gap-2.5 sm:gap-3',
-    text: 'text-[13px] tracking-[0.12em] sm:text-[15px] sm:tracking-[0.16em]',
-    xText: 'text-[14.5px] sm:text-[17px]',
+    mark: 'ix-nav-brand-mark',
+    gap: 'ix-nav-brand-lockup',
+    text: 'ix-nav-brand-wordmark',
+    xText: 'ix-nav-brand-x',
   },
   lg: {
     mark: 'h-12 w-12',
@@ -76,7 +76,7 @@ export function InvestigationXLogo({
       />
       {!iconOnly && (
         <span
-          className={`inline-flex items-baseline font-display font-extrabold text-[#F5F7FF] select-none ${tokens.text}`}
+          className={`inline-flex items-center whitespace-nowrap font-display font-extrabold leading-none text-[#F5F7FF] select-none ${tokens.text}`}
         >
           <span>INVESTIGATION</span>
           <span

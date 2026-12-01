@@ -14,12 +14,12 @@ interface FeaturedToolsProps {
 
 /**
  * Consistent 4 featured real forensic tools:
- * Steganography, Email Lookup, File Metadata Analysis, and Threat/Link/Document Scanner.
+ * Steganography & Steganalysis, Email Breach Lookup, Password Strength Analyzer & Generator, and Threat/Link/Document Scanner.
  */
 export const FEATURED_FOUR_TOOL_IDS: readonly ToolId[] = [
   'stego-decode',
   'email',
-  'metadata',
+  'password',
   'vt',
 ] as const;
 
@@ -34,7 +34,8 @@ const TOOL_CONCISE_DESCRIPTIONS: Record<ToolId, string> = {
     'Audit suspicious links, uploaded files, ransomware indicators, and scam messages across security engines.',
   directory: 'Browse and filter 800+ indexed global breach incidents by sector and exposure type.',
   spoof: 'Compare raw binary magic bytes against claimed extensions to unmask disguised files.',
-  password: 'Measure password strength, check anonymous hash prefixes, and generate hardened credentials.',
+  password:
+    'Analyze password strength, identify security weaknesses, and generate strong, secure passwords to enhance your digital protection.',
   'stego-encode': 'Embed encrypted text or binary archives inside PNG pixels, media tails, or Unicode.',
   recovery: 'Inspect damaged headers, reconstruct truncated containers, and salvage corrupted files.',
 };
@@ -61,7 +62,9 @@ function InteractiveToolCard({
   const displayName =
     toolId === 'stego-decode'
       ? 'Steganography & Steganalysis'
-      : tool.shortName;
+      : toolId === 'password'
+        ? 'Password Strength Analyzer & Generator'
+        : tool.shortName;
 
   const handlePointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (e.pointerType !== 'mouse' || window.innerWidth < 768) return;
@@ -138,7 +141,7 @@ function InteractiveToolCard({
             <Icon className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" aria-hidden="true" />
           </span>
 
-          <h3 className="mt-5 font-display text-lg font-bold tracking-tight text-[#F5F7FF]">
+          <h3 className="mt-5 font-display text-lg font-bold leading-snug tracking-tight text-[#F5F7FF]">
             {displayName}
           </h3>
 

@@ -5,7 +5,7 @@ interface IridescentButtonProps {
   children: ReactNode;
   onClick?: () => void;
   variant?: 'primary' | 'secondary' | 'subtle';
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg' | 'hero';
   className?: string;
   ariaLabel?: string;
   ariaExpanded?: boolean;
@@ -57,6 +57,8 @@ export function IridescentButton({
   const sizeClass =
     size === 'sm'
       ? 'min-h-[38px] px-4 py-1.5 text-xs gap-2'
+      : size === 'hero'
+      ? 'h-[44px] px-3.5 min-[390px]:px-4 py-0 text-[13px] min-[390px]:text-[13.5px] sm:h-auto sm:min-h-[52px] sm:px-8 sm:py-3.5 sm:text-[15px]'
       : size === 'lg'
       ? 'min-h-[52px] px-8 py-3.5 text-sm sm:text-[15px] gap-2.5'
       : 'min-h-[46px] px-6 py-2.5 text-sm gap-2';
@@ -95,7 +97,7 @@ export function IridescentButton({
           background: `radial-gradient(120px circle at ${offset.gx}% ${offset.gy}%, rgba(0, 223, 255, 0.22), rgba(104, 61, 255, 0.12) 48%, transparent 75%)`,
         }}
       />
-      <span className="relative z-10 inline-flex items-center gap-2">{children}</span>
+      <span className="relative z-10 inline-flex items-center gap-1.5 sm:gap-2">{children}</span>
     </button>
   );
 }

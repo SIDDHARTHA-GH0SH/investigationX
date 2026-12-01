@@ -1,17 +1,19 @@
 import { useEffect, useState } from 'react';
-import { Activity, ArrowLeft, LayoutGrid, Menu, X } from 'lucide-react';
+import { Activity, ArrowLeft, Download, LayoutGrid, Menu, X } from 'lucide-react';
 import { getToolById, type ActiveView } from '../utils/toolRegistry';
+import type { PWAInstallController } from '../hooks/usePWAInstall';
 import { IridescentButton } from './IridescentButton';
 import { InvestigationXLogo, InvestigationXMark } from './BrandLogo';
 
 export { InvestigationXMark };
 
-export type HomepageSectionId = 'home' | 'tools' | 'about' | 'features';
+export type HomepageSectionId = 'home' | 'tools' | 'features' | 'about';
 
 interface NavbarProps {
   activeView: ActiveView;
   toolsLauncherOpen: boolean;
   settingsOpen: boolean;
+  pwaInstall: PWAInstallController;
   onGoToHub: () => void;
   onNavigateSection: (section: HomepageSectionId) => void;
   onToggleToolsLauncher: () => void;
@@ -21,14 +23,15 @@ interface NavbarProps {
 const NAV_ITEMS: { id: HomepageSectionId; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'tools', label: 'Tools' },
-  { id: 'about', label: 'About' },
   { id: 'features', label: 'Features' },
+  { id: 'about', label: 'About' },
 ];
 
 export function Navbar({
   activeView,
   toolsLauncherOpen,
   settingsOpen,
+  pwaInstall,
   onGoToHub,
   onNavigateSection,
   onToggleToolsLauncher,
@@ -48,15 +51,16 @@ export function Navbar({
       if (activeView !== 'hub') return;
 
       const scrollPos = window.scrollY + window.innerHeight * 0.35;
+      const getDocTop = (el: HTMLElement) => el.getBoundingClientRect().top + window.scrollY;
       const aboutEl = document.getElementById('about');
       const featuresEl = document.getElementById('features');
       const toolsEl = document.getElementById('tools');
 
-      if (aboutEl && scrollPos >= aboutEl.offsetTop) {
+      if (aboutEl && scrollPos >= getDocTop(aboutEl)) {
         setActiveSection('about');
-      } else if (featuresEl && scrollPos >= featuresEl.offsetTop) {
+      } else if (featuresEl && scrollPos >= getDocTop(featuresEl)) {
         setActiveSection('features');
-      } else if (toolsEl && scrollPos >= toolsEl.offsetTop) {
+      } else if (toolsEl && scrollPos >= getDocTop(toolsEl)) {
         setActiveSection('tools');
       } else {
         setActiveSection('home');
@@ -74,8 +78,15 @@ export function Navbar({
     onNavigateSection(section);
   };
 
+  const handleInstallClick = () => {
+    setMobileMenuOpen(false);
+    pwaInstall.openDialog();
+  };
+
+  const showInstallControl = !pwaInstall.isInstalled;
+
   return (
-    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6 lg:px-8">
+    <header className="ix-nav-header sticky top-0 z-40 pt-3">
       {/* Floating Translucent Frosted-Glass Navigation Bar */}
       <div
         className={`mx-auto max-w-[1220px] rounded-2xl border transition-all duration-300 ${
@@ -84,7 +95,10 @@ export function Navbar({
             : 'border-white/[0.09] bg-[#040611]/58 shadow-[0_10px_32px_-16px_rgba(0,0,0,0.7)] backdrop-blur-xl'
         }`}
       >
-        <div className="flex h-15 items-center justify-between gap-2 px-3 sm:gap-4 sm:px-5">
+        <div
+          data-testid="navbar-row"
+          className="ix-nav-bar flex h-15 items-center justify-between"
+        >
           {/* Left: Official Investigation X Brand Logo */}
           <button
             type="button"
@@ -93,7 +107,7 @@ export function Navbar({
               onGoToHub();
             }}
             aria-label="INVESTIGATION X — Return to Home"
-            className="group flex min-w-0 items-center text-left transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00E5FF] whitespace-nowrap shrink-0 cursor-pointer"
+            className="group flex min-h-[44px] min-w-0 items-center text-left transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00E5FF] whitespace-nowrap shrink-0 cursor-pointer"
           >
             <InvestigationXLogo size="md" />
           </button>
@@ -101,7 +115,7 @@ export function Navbar({
           {/* Center: Clean 4-Item Single-Line Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-7 md:flex"
+            className="hidden items-center md:flex md:gap-3.5 lg:gap-6 xl:gap-7"
           >
             {NAV_ITEMS.map((item) => {
               const isCurrent =
@@ -132,8 +146,40 @@ export function Navbar({
             })}
           </nav>
 
-          {/* Right: Launch Toolbox CTA + Mobile Menu Toggle */}
+          {/* Right: Install App + Launch Toolbox CTA + Mobile Menu Toggle */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {showInstallControl && (
+              <>
+                {/* Desktop & Tablet Install App Button (immediately before Launch Toolbox) */}
+                <button
+                  type="button"
+                  data-testid="navbar-install-btn"
+                  onClick={handleInstallClick}
+                  disabled={pwaInstall.isOpeningPrompt}
+                  aria-label="Install App"
+                  className="ix-install-nav-btn group hidden min-h-[44px] items-center justify-center gap-1.5 rounded-full px-3 py-1.5 font-display text-xs font-semibold tracking-tight text-[#F5F7FF] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF] disabled:opacity-65 sm:inline-flex lg:min-h-[38px] lg:gap-2 lg:px-4 cursor-pointer"
+                >
+                  <Download
+                    className="h-3.5 w-3.5 shrink-0 text-[#00E5FF] transition-transform duration-200 group-hover:translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                  <span>{pwaInstall.isOpeningPrompt ? 'Installing…' : 'Install App'}</span>
+                </button>
+
+                {/* Compact Mobile Icon Button (>=400px to 639px; narrow phones use hamburger menu) */}
+                <button
+                  type="button"
+                  data-testid="mobile-navbar-install-btn"
+                  onClick={handleInstallClick}
+                  disabled={pwaInstall.isOpeningPrompt}
+                  aria-label="Install Investigation X App"
+                  className="ix-install-nav-btn ix-nav-install-mobile h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#00E5FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF] disabled:opacity-65 sm:hidden cursor-pointer"
+                >
+                  <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </button>
+              </>
+            )}
+
             <div className="hidden sm:block">
               <IridescentButton
                 onClick={() => {
@@ -145,6 +191,7 @@ export function Navbar({
                 active={toolsLauncherOpen}
                 ariaExpanded={toolsLauncherOpen}
                 ariaHaspopup="dialog"
+                className="min-h-[44px] px-3 lg:min-h-[38px] lg:px-4"
               >
                 <LayoutGrid className="h-3.5 w-3.5 text-[#00DFFF]" aria-hidden="true" />
                 <span>Launch Toolbox</span>
@@ -153,6 +200,7 @@ export function Navbar({
 
             <button
               type="button"
+              data-testid="mobile-toolbox-btn"
               onClick={() => {
                 setMobileMenuOpen(false);
                 onToggleToolsLauncher();
@@ -160,10 +208,11 @@ export function Navbar({
               aria-label="Launch Toolbox"
               aria-expanded={toolsLauncherOpen}
               aria-haspopup="dialog"
-              className="ix-iridescent ix-iridescent-primary inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3 py-1.5 font-display text-xs font-semibold text-[#F5F7FF] sm:hidden cursor-pointer"
+              data-active={toolsLauncherOpen ? 'true' : undefined}
+              className="ix-iridescent ix-iridescent-primary ix-nav-toolbox-mobile inline-flex items-center justify-center rounded-full font-display text-xs font-semibold leading-none text-[#F5F7FF] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00DFFF] sm:hidden cursor-pointer"
             >
-              <LayoutGrid className="h-3.5 w-3.5 text-[#00DFFF]" aria-hidden="true" />
-              <span>Toolbox</span>
+              <LayoutGrid className="h-4 w-4 shrink-0 text-[#00DFFF]" aria-hidden="true" />
+              <span className="ix-nav-toolbox-label">Toolbox</span>
             </button>
 
             <button
@@ -172,12 +221,12 @@ export function Navbar({
               onClick={() => setMobileMenuOpen((open) => !open)}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.1] bg-white/[0.04] text-[#CBD5E1] transition-colors hover:bg-white/[0.1] hover:text-white md:hidden cursor-pointer"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/[0.1] bg-white/[0.04] text-[#CBD5E1] transition-colors hover:bg-white/[0.1] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00DFFF] md:hidden cursor-pointer"
             >
               {mobileMenuOpen ? (
-                <X className="h-4.5 w-4.5" aria-hidden="true" />
+                <X className="h-5 w-5" aria-hidden="true" />
               ) : (
-                <Menu className="h-4.5 w-4.5" aria-hidden="true" />
+                <Menu className="h-5 w-5" aria-hidden="true" />
               )}
             </button>
           </div>
@@ -213,6 +262,26 @@ export function Navbar({
                   </button>
                 );
               })}
+
+              {showInstallControl && (
+                <div className="mt-2 border-t border-white/[0.08] pt-2.5">
+                  <button
+                    type="button"
+                    data-testid="mobile-menu-install-btn"
+                    onClick={handleInstallClick}
+                    disabled={pwaInstall.isOpeningPrompt}
+                    className="ix-install-nav-btn flex min-h-[44px] w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold text-[#F5F7FF] cursor-pointer"
+                  >
+                    <span className="inline-flex items-center gap-2.5">
+                      <Download className="h-4 w-4 text-[#00E5FF]" aria-hidden="true" />
+                      <span>{pwaInstall.isOpeningPrompt ? 'Opening Installer…' : 'Install App'}</span>
+                    </span>
+                    <span className="font-mono text-[10px] tracking-wider text-[#00E5FF] uppercase">
+                      PWA
+                    </span>
+                  </button>
+                </div>
+              )}
             </div>
           </nav>
         )}

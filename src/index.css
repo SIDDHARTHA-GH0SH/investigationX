@@ -409,6 +409,194 @@
   animation: ix-rainbow-travel 4.5s linear infinite;
 }
 
+/* ============================================================================
+   RESPONSIVE MOBILE & TABLET NAVIGATION BAR ALIGNMENT (<= 1023px)
+   Desktop (>= 1024px) remains completely untouched.
+   ============================================================================ */
+.ix-nav-header {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.ix-nav-bar {
+  padding-left: 10px;
+  padding-right: 10px;
+  gap: 8px;
+}
+
+.ix-nav-brand-lockup {
+  gap: 8px;
+}
+
+.ix-nav-brand-mark {
+  width: 32px;
+  height: 32px;
+}
+
+.ix-nav-brand-wordmark {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.ix-nav-brand-x {
+  font-size: 13.5px;
+}
+
+.ix-nav-toolbox-mobile {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 11px;
+  gap: 6px;
+}
+
+/* Extremely narrow viewports (<= 370px, e.g., 320px & 360px): icon-only Toolbox pill */
+@media (max-width: 370px) {
+  .ix-nav-header {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .ix-nav-bar {
+    padding-left: 8px;
+    padding-right: 8px;
+    gap: 6px;
+  }
+
+  .ix-nav-brand-lockup {
+    gap: 7px;
+  }
+
+  .ix-nav-brand-mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  .ix-nav-brand-wordmark {
+    font-size: 11.5px;
+    letter-spacing: 0.07em;
+  }
+
+  .ix-nav-brand-x {
+    font-size: 13px;
+  }
+
+  .ix-nav-toolbox-mobile {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    gap: 0;
+  }
+
+  .ix-nav-toolbox-label {
+    display: none;
+  }
+}
+
+/* Standard mobile viewports (390px - 413px) */
+@media (min-width: 390px) and (max-width: 639px) {
+  .ix-nav-bar {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .ix-nav-brand-lockup {
+    gap: 9px;
+  }
+
+  .ix-nav-brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .ix-nav-brand-wordmark {
+    font-size: 12.5px;
+    letter-spacing: 0.09em;
+  }
+
+  .ix-nav-brand-x {
+    font-size: 14px;
+  }
+}
+
+/* Large mobile viewports (414px - 639px, e.g., 414px & 430px) */
+@media (min-width: 414px) and (max-width: 639px) {
+  .ix-nav-brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .ix-nav-brand-wordmark {
+    font-size: 13px;
+    letter-spacing: 0.11em;
+  }
+
+  .ix-nav-brand-x {
+    font-size: 14.5px;
+  }
+
+  .ix-nav-toolbox-mobile {
+    padding: 0 13px;
+  }
+}
+
+/* Tablet & Small Desktop (640px - 1023px, including 768px) */
+@media (min-width: 640px) {
+  .ix-nav-header {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .ix-nav-bar {
+    padding-left: 20px;
+    padding-right: 20px;
+    gap: 16px;
+  }
+
+  .ix-nav-brand-lockup {
+    gap: 10px;
+  }
+
+  .ix-nav-brand-mark {
+    width: 38px;
+    height: 38px;
+  }
+
+  .ix-nav-brand-wordmark {
+    font-size: 14px;
+    letter-spacing: 0.12em;
+  }
+
+  .ix-nav-brand-x {
+    font-size: 16px;
+  }
+}
+
+/* Desktop (>= 1024px): exact original desktop proportions preserved */
+@media (min-width: 1024px) {
+  .ix-nav-header {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .ix-nav-brand-lockup {
+    gap: 12px;
+  }
+
+  .ix-nav-brand-mark {
+    width: 44px;
+    height: 44px;
+  }
+
+  .ix-nav-brand-wordmark {
+    font-size: 15px;
+    letter-spacing: 0.16em;
+  }
+
+  .ix-nav-brand-x {
+    font-size: 17px;
+  }
+}
+
 /* Keyframes preserved for existing tools & hero polish */
 @keyframes radar-spin {
   from {
@@ -501,6 +689,208 @@
   animation: sentinel-bar-grow 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* ============================================================================
+   PWA INSTALL CONTROLS & NOTIFICATIONS
+   Cyan -> Electric Blue -> Purple futuristic glassmorphism rim + subtle motion
+   ============================================================================ */
+@keyframes ix-install-border-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes ix-download-glide {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(2.5px);
+  }
+}
+
+@keyframes ix-checkmark-pop {
+  0% {
+    transform: scale(0.65);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.ix-install-nav-btn,
+.ix-install-hero-btn,
+.ix-install-modal-shell {
+  position: relative;
+  isolation: isolate;
+  background: rgba(7, 11, 25, 0.72);
+  border: 1px solid rgba(67, 136, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 247, 255, 0.1),
+    0 12px 32px -16px rgba(0, 0, 0, 0.85),
+    0 0 18px -8px rgba(0, 229, 255, 0.26);
+  transition:
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .ix-install-nav-btn,
+  .ix-install-hero-btn {
+    backdrop-filter: blur(20px) saturate(165%);
+    -webkit-backdrop-filter: blur(20px) saturate(165%);
+  }
+}
+
+.ix-install-nav-btn::before,
+.ix-install-hero-btn::before,
+.ix-install-modal-shell::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: linear-gradient(
+    125deg,
+    #00e5ff 0%,
+    #4388ff 36%,
+    #0066ff 68%,
+    #00e5ff 100%
+  );
+  background-size: 240% 240%;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.62;
+  animation: ix-install-border-flow 6.4s ease infinite;
+  transition: opacity 240ms ease;
+}
+
+.ix-install-hero-btn::before {
+  background: linear-gradient(
+    125deg,
+    #00e5ff 0%,
+    #4388ff 34%,
+    #783aff 68%,
+    #a855f7 86%,
+    #00e5ff 100%
+  );
+  background-size: 240% 240%;
+}
+
+.ix-install-nav-btn:hover,
+.ix-install-nav-btn:focus-visible,
+.ix-install-hero-btn:hover,
+.ix-install-hero-btn:focus-visible {
+  border-color: transparent;
+  background: rgba(9, 14, 30, 0.86);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 247, 255, 0.16),
+    0 0 22px -4px rgba(0, 229, 255, 0.38),
+    0 0 36px -10px rgba(120, 58, 255, 0.36);
+}
+
+.ix-install-nav-btn:hover::before,
+.ix-install-nav-btn:focus-visible::before,
+.ix-install-hero-btn:hover::before,
+.ix-install-hero-btn:focus-visible::before {
+  opacity: 1;
+  animation-duration: 3.2s;
+}
+
+.ix-install-nav-btn:active,
+.ix-install-hero-btn:active {
+  transform: scale(0.985);
+}
+
+.ix-install-hero-btn:hover {
+  transform: translateY(-1.5px);
+}
+
+.ix-install-download-icon {
+  animation: ix-download-glide 2.6s ease-in-out infinite;
+}
+
+.ix-checkmark-pop {
+  animation: ix-checkmark-pop 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ix-platform-card-selected {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(
+    145deg,
+    rgba(0, 229, 255, 0.1) 0%,
+    rgba(0, 102, 255, 0.14) 55%,
+    rgba(120, 58, 255, 0.14) 100%
+  );
+  border: 1px solid transparent;
+  box-shadow:
+    inset 0 1px 0 rgba(245, 247, 255, 0.14),
+    0 12px 28px -14px rgba(0, 229, 255, 0.35),
+    0 0 24px -10px rgba(120, 58, 255, 0.35);
+}
+
+.ix-platform-card-selected::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(
+    125deg,
+    #00e5ff 0%,
+    #0066ff 35%,
+    #783aff 68%,
+    #00e5ff 100%
+  );
+  background-size: 240% 240%;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: ix-install-border-flow 4.4s ease infinite;
+}
+
+/* Keep narrow mobile top bars (<400px) uncluttered: install option lives in hamburger menu */
+.ix-nav-install-mobile {
+  display: none;
+}
+
+@media (min-width: 400px) and (max-width: 639px) {
+  .ix-nav-install-mobile {
+    display: inline-flex;
+  }
+}
+
+/* Tablet navbar breathing room with Install App + Launch Toolbox side-by-side */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .ix-nav-bar {
+    padding-left: 14px;
+    padding-right: 14px;
+    gap: 10px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -509,6 +899,12 @@
   [data-reveal-pulse="true"] .ix-iridescent::before,
   .ix-logo-scan-sweep,
   .ix-iridescent::before,
+  .ix-install-nav-btn::before,
+  .ix-install-hero-btn::before,
+  .ix-install-modal-shell::before,
+  .ix-platform-card-selected::before,
+  .ix-install-download-icon,
+  .ix-checkmark-pop,
   .rainbow-neon-border::before,
   .ix-nav-active-bar,
   .focus-glow-ring,

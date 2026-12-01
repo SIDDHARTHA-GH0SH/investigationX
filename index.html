@@ -3,11 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080C18" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Investigation X" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=2" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
-    <link rel="manifest" href="/site.webmanifest?v=2" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      (function () {
+        if (typeof window === 'undefined') return;
+        window.__IX_DEFERRED_INSTALL_PROMPT__ = null;
+        window.__IX_APP_INSTALLED__ = false;
+        window.addEventListener('beforeinstallprompt', function (event) {
+          event.preventDefault();
+          window.__IX_DEFERRED_INSTALL_PROMPT__ = event;
+          window.dispatchEvent(new CustomEvent('ix:pwa-prompt-captured'));
+        });
+        window.addEventListener('appinstalled', function () {
+          window.__IX_DEFERRED_INSTALL_PROMPT__ = null;
+          window.__IX_APP_INSTALLED__ = true;
+          window.dispatchEvent(new CustomEvent('ix:pwa-app-installed'));
+        });
+      })();
+    </script>
     <title>INVESTIGATION X — Uncover the Digital Truth</title>
     <meta
       name="description"

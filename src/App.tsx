@@ -33,6 +33,9 @@ import { MetadataFinder } from './components/MetadataFinder';
 import { FileRecoveryTool } from './components/FileRecoveryTool';
 import { ToastNotification, type ToastMessage } from './components/ToastNotification';
 import { Footer } from './components/Footer';
+import { usePWAInstall } from './hooks/usePWAInstall';
+import { PWAInstallModal } from './components/PWAInstallModal';
+import { PWAInstalledToast } from './components/PWAInstalledToast';
 
 const SAMPLE_BREACHED_EMAIL = 'test@example.com';
 const MIN_SCAN_SWEEP_MS = 950;
@@ -52,6 +55,7 @@ function ForensicCommandCenter() {
   // Default landing screen: Clean All Tools Hub Grid
   const [activeView, setActiveView] = useState<ActiveView>('hub');
   const [toolsLauncherOpen, setToolsLauncherOpen] = useState(false);
+  const pwaInstall = usePWAInstall();
 
   // Server-side VirusTotal Proxy & sliding-window quota status
   const [vtStatus, setVtStatus] = useState<VtEngineStatus>(INITIAL_VT_STATUS);
@@ -300,6 +304,7 @@ function ForensicCommandCenter() {
           activeView={activeView}
           toolsLauncherOpen={toolsLauncherOpen}
           settingsOpen={settingsOpen}
+          pwaInstall={pwaInstall}
           onGoToHub={handleGoToHub}
           onNavigateSection={handleNavigateSection}
           onToggleToolsLauncher={() => setToolsLauncherOpen((open) => !open)}
@@ -322,11 +327,14 @@ function ForensicCommandCenter() {
           onClose={() => setSettingsOpen(false)}
         />
 
+        <PWAInstallModal pwaInstall={pwaInstall} />
+
         <main className="mx-auto w-full max-w-[1220px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
           {activeView === 'hub' ? (
             <InteractiveHomepage
               onSelectTool={handleSelectTool}
               onOpenToolbox={() => setToolsLauncherOpen(true)}
+              pwaInstall={pwaInstall}
             />
           ) : activeView === 'spoof' ? (
           <FileFormatSpoofLab onSendHashToVirusTotal={handleSendHashToVirusTotal} />
@@ -429,6 +437,10 @@ function ForensicCommandCenter() {
       </div>
 
       <ToastNotification toast={toast} onDismiss={dismissToast} />
+      <PWAInstalledToast
+        visible={pwaInstall.showInstalledSuccess}
+        onDismiss={pwaInstall.dismissInstalledSuccess}
+      />
     </div>
   );
 }

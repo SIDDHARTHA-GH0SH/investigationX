@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Download } from 'lucide-react';
 import type { ToolId } from '../utils/toolRegistry';
+import type { PWAInstallController } from '../hooks/usePWAInstall';
 import { clamp, computePinnedHeroTimeline } from '../utils/digitalDnaEngine';
 import { TypewriterIntroduction } from './TypewriterIntroduction';
 import { IridescentButton } from './IridescentButton';
@@ -12,11 +13,13 @@ import { FinalCallToAction } from './FinalCallToAction';
 interface InteractiveHomepageProps {
   onSelectTool: (toolId: ToolId) => void;
   onOpenToolbox: () => void;
+  pwaInstall: PWAInstallController;
 }
 
 export function InteractiveHomepage({
   onSelectTool,
   onOpenToolbox,
+  pwaInstall,
 }: InteractiveHomepageProps) {
   const runwayRef = useRef<HTMLDivElement | null>(null);
   const heroContentRef = useRef<HTMLDivElement | null>(null);
@@ -102,7 +105,7 @@ export function InteractiveHomepage({
               ref={heroContentRef}
               data-testid="hero-typography-layer"
               style={{ willChange: 'transform, opacity, filter', transformOrigin: '24% 50%' }}
-              className="relative w-full max-w-[650px] py-4 pr-4 sm:py-8 sm:pr-10"
+              className="relative w-full max-w-[650px] py-4 pr-0 sm:py-8 sm:pr-10"
             >
               <div
                 aria-hidden="true"
@@ -132,15 +135,18 @@ export function InteractiveHomepage({
               </p>
 
               {/* Primary & Secondary Hero Buttons */}
-              <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-4">
+              <div
+                data-testid="hero-cta-row"
+                className="mt-5 flex flex-wrap items-center gap-2 min-[390px]:gap-2.5 sm:mt-8 sm:gap-4"
+              >
                 <IridescentButton
                   onClick={() => scrollToElement('tools')}
                   variant="primary"
-                  size="lg"
+                  size="hero"
                 >
                   <span>Start Investigating</span>
                   <ArrowRight
-                    className="h-4 w-4 text-[#00E5FF] transition-transform duration-200 group-hover:translate-x-1"
+                    className="h-4 w-4 shrink-0 text-[#00E5FF] transition-transform duration-200 group-hover:translate-x-1"
                     aria-hidden="true"
                   />
                 </IridescentButton>
@@ -148,11 +154,31 @@ export function InteractiveHomepage({
                 <IridescentButton
                   onClick={() => scrollToElement('about')}
                   variant="secondary"
-                  size="lg"
+                  size="hero"
                 >
                   <span>Explore Our Purpose</span>
                 </IridescentButton>
               </div>
+
+              {/* Compact Pill Install CTA directly below, aligned with Start Investigating */}
+              {!pwaInstall.isInstalled && (
+                <div className="mt-2.5 flex items-center sm:mt-3.5">
+                  <button
+                    type="button"
+                    data-testid="hero-install-btn"
+                    onClick={pwaInstall.openDialog}
+                    disabled={pwaInstall.isOpeningPrompt}
+                    aria-label="Install Investigation X"
+                    className="ix-install-hero-btn group inline-flex h-[44px] items-center justify-center gap-2 rounded-full px-[16px] font-display text-[13px] font-semibold tracking-tight text-[#F5F7FF] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00E5FF] disabled:opacity-70 min-[390px]:px-[18px] min-[390px]:text-[13.5px] sm:h-[46px] sm:px-5 sm:text-sm cursor-pointer"
+                  >
+                    <Download
+                      className="h-4 w-4 shrink-0 text-[#00E5FF] transition-transform duration-200 group-hover:translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                    <span>{pwaInstall.isOpeningPrompt ? 'Opening…' : 'Install'}</span>
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </section>
